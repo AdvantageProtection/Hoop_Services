@@ -1,6 +1,5 @@
-
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,508 +8,165 @@
 <title>Book an Appointment — Advantage FS × Hoop Staff</title>
 
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&f[]=jetbrains-mono@400&display=swap" rel="stylesheet">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
 
 <style>
 /* ============================================================
-   ADVANTAGE FS × HOOP STAFF · BOOKING · V5 (editorial)
-   Type-led, hairlines and scale carry the hierarchy.
-   Palette matched to the main Hoop × Advantage pages:
-   red for protection accents, blue for staff-benefit accents.
+   ADVANTAGE FS × HOOP STAFF · BOOKING · V6
+   Restyled to match the main Hoop × Advantage pages:
+   same tokens, fonts, top bar, cards and footer.
+   Layout kept: editorial left column + sticky booking dock.
    ============================================================ */
 
-:root {
-    color-scheme: light;
+:root{color-scheme:light;--paper:#fff;--tint:#f3f6fb;--ink:#111827;--ink2:#4b5563;--rule:#e5e8ee;--navy:#0f1b33;
+--red:#d81b3c;--blue:#3b67a8;--ok:#0b7c49;--a:var(--red);--fd:'Clash Display',system-ui,sans-serif;--fb:'Satoshi',system-ui,sans-serif;--bar:64px}
+[data-theme="dark"]{color-scheme:dark;--paper:#0e1116;--tint:#141922;--ink:#f3f4f6;--ink2:#b7beca;--rule:#262c36;--red:#ff6a82;--blue:#8db4ea;--ok:#5fe0a3;--navy:#0a1222}
 
-    --paper: #f6f6f4;
-    --ink: #0e0e10;
-    --ink-2: #55555c;
-    --line: #dcdcd8;
-    --panel: #ffffff;
-
-    --red: #d81b3c;        /* matches main site protection accent */
-    --red-deep: #b8122c;
-    --blue: #3b67a8;       /* matches main site mortgage accent */
-    --navy: #0f1b33;       /* matches main site hero/why band */
-    --green: #0e9f5d;
-
-    --font-display: 'Clash Display', system-ui, sans-serif;
-    --font-body: 'Satoshi', system-ui, sans-serif;
-    --font-serif: 'Instrument Serif', Georgia, serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-
-    --gutter: clamp(20px, 4vw, 56px);
-    --mast-h: 64px;
-}
-
-[data-theme="dark"] {
-    color-scheme: dark;
-    --paper: #0e1116;      /* matches main site dark paper */
-    --ink: #f2f2ef;
-    --ink-2: #9a9aa2;
-    --line: #262c36;
-    --panel: #141922;
-
-    --red: #ff6a82;
-    --red-deep: #ff8093;
-    --blue: #8db4ea;
-    --navy: #0a1222;
-    --green: #5fe0a3;
-}
-
-[data-theme="fun"] {
-    color-scheme: light;
-    --paper: #fff1f8;
-    --ink: #47126b;
-    --ink-2: #7a4d99;
-    --line: #f0c6e2;
-    --panel: #ffffff;
-
-    --red: #ff2d92;
-    --red-deep: #cf0f74;
-    --blue: #9b30d9;
-    --navy: #47126b;
-    --green: #00b374;
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { -webkit-text-size-adjust: 100%; }
-
-body {
-    font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--ink);
-    background: var(--paper);
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-}
-
-img { max-width: 100%; display: block; }
-::selection { background: var(--red); color: #fff; }
-
-:focus-visible {
-    outline: 2px solid var(--red);
-    outline-offset: 3px;
-}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--fb);font-size:16px;line-height:1.65;color:var(--ink);background:var(--paper);padding-top:var(--bar);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;display:block}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:4px}
 
 /* ============================================================
-   TOP BAR — index strip, mono labels
+   TOP BAR — matches the main pages' fixed bar
    ============================================================ */
-.topbar {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    height: var(--mast-h);
-    padding: 0 var(--gutter);
-    background: var(--paper);
-    border-bottom: 1px solid var(--line);
-}
-
-.topbar .wordmark {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 15px;
-    letter-spacing: 0.01em;
-    text-decoration: none;
-    color: var(--ink);
-}
-.topbar .wordmark i {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--red);
-    flex: 0 0 auto;
-}
-
-.topbar .tag {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-2);
-}
-@media (max-width: 640px) { .topbar .tag { display: none; } }
-
-.top-right { display: flex; align-items: center; gap: 8px; }
-
-.chip {
-    display: inline-flex;
-    padding: 7px 14px;
-    border: 1px solid var(--ink);
-    border-radius: 999px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink);
-    text-decoration: none;
-    transition: background 0.15s, color 0.15s;
-}
-.chip:hover { background: var(--ink); color: var(--paper); }
-.chip svg { width: 13px; height: 13px; }
+.bar{position:fixed;inset:0 0 auto;height:var(--bar);z-index:50;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
+.bar .w{max-width:1120px;margin-inline:auto;height:100%;display:flex;align-items:center;gap:18px;padding-inline:24px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--fd);font-weight:600;font-size:15px;color:var(--ink)}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--red);flex:0 0 auto}
+.tag{font-size:13px;font-weight:500;color:var(--ink2)}
+@media(max-width:860px){.tag{display:none}}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.cb{padding:9px 18px;border-radius:999px;font-family:var(--fd);font-weight:600;font-size:14px;color:#fff;text-decoration:none;white-space:nowrap;background:var(--red)}
+.cb:hover{filter:brightness(1.1)}
+[data-theme="dark"] .cb{color:#0e1116}
+.ib{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+.ib svg{width:17px;height:17px}.moon{display:none}
+[data-theme="dark"] .moon{display:block}[data-theme="dark"] .sun{display:none}
+@media(max-width:520px){.bar .w{gap:8px;padding-inline:16px}.cb{padding:8px 13px;font-size:13px}}
 
 /* ============================================================
-   MAIN GRID
+   MAIN GRID — editorial left + sticky booking dock right
    ============================================================ */
-main {
-    display: grid;
-    min-height: calc(100vh - var(--mast-h));
-}
-@media (min-width: 1020px) {
-    main {
-        grid-template-columns: minmax(0, 1fr) minmax(460px, 560px);
-    }
-    .book {
-        border-left: 1px solid var(--line);
-        position: sticky;
-        top: var(--mast-h);
-        height: calc(100vh - var(--mast-h));
-    }
+main{display:grid;min-height:calc(100vh - var(--bar))}
+@media(min-width:1020px){
+    main{grid-template-columns:minmax(0,1fr) minmax(460px,560px)}
+    .book{border-left:1px solid var(--rule);position:sticky;top:var(--bar);height:calc(100vh - var(--bar))}
 }
 
 /* ============================================================
    LEFT — EDITORIAL SPIEL
    ============================================================ */
-.spiel {
-    display: flex;
-    flex-direction: column;
-    padding: clamp(32px, 5vh, 64px) var(--gutter) 48px;
-}
+.spiel{display:flex;flex-direction:column;padding:clamp(32px,5vh,64px) 24px 48px}
+@media(min-width:1020px){.spiel{padding-right:clamp(32px,4vw,64px)}}
+@media(max-width:1019px){.spiel{padding-inline:24px;max-width:760px;margin-inline:auto}}
 
-.kicker {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-2);
-    margin-bottom: clamp(20px, 3vh, 36px);
-}
-.kicker::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--line);
-}
-.kicker b { color: var(--blue); font-weight: 400; }
+.kicker{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:clamp(20px,3vh,36px)}
+.kicker::before{content:"";width:24px;height:2px;background:var(--red);flex:0 0 auto}
+.kicker::after{content:"";flex:1;height:1px;background:var(--rule)}
+.kicker b{color:var(--blue);font-weight:700}
 
-/* The hero: oversized display + one serif italic word */
-h1 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(44px, 7.5vw, 96px);
-    line-height: 0.98;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-}
-h1 .serif {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    color: var(--red);
-}
+h1{font-family:var(--fd);font-weight:600;font-size:clamp(36px,5.5vw,68px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance;max-width:16ch}
+h1 .serif{color:var(--red)}
 
-.lede {
-    margin-top: clamp(20px, 3vh, 32px);
-    max-width: 46ch;
-    font-size: clamp(15.5px, 1.35vw, 18px);
-    line-height: 1.7;
-    color: var(--ink-2);
-    text-wrap: pretty;
-}
-.lede strong { color: var(--ink); font-weight: 700; }
+.lede{margin-top:clamp(20px,3vh,30px);max-width:50ch;font-size:clamp(15.5px,1.35vw,18px);line-height:1.75;color:var(--ink2);text-wrap:pretty}
+.lede strong{color:var(--ink);font-weight:700}
 
 /* Meta strip: three facts, hairline-separated */
-.meta {
-    display: flex;
-    flex-wrap: wrap;
-    margin-top: clamp(28px, 4vh, 44px);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-}
-.meta > div {
-    flex: 1 1 33%;
-    min-width: 140px;
-    padding: 18px 20px 18px 0;
-}
-.meta > div + div {
-    border-left: 1px solid var(--line);
-    padding-left: 20px;
-}
-.meta dt {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-2);
-    margin-bottom: 4px;
-}
-.meta dd {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(17px, 1.6vw, 21px);
-    letter-spacing: -0.01em;
-}
-.meta .good { color: var(--green); }
-.meta .blu { color: var(--blue); }
+.meta{display:flex;flex-wrap:wrap;margin-top:clamp(28px,4vh,44px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.meta>div{flex:1 1 33%;min-width:140px;padding:18px 20px 18px 0}
+.meta>div+div{border-left:1px solid var(--rule);padding-left:20px}
+.meta dt{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}
+.meta dd{font-family:var(--fd);font-weight:600;font-size:clamp(17px,1.6vw,21px);letter-spacing:-.01em}
+.meta .good{color:var(--ok)}
+.meta .blu{color:var(--blue)}
 
-/* Staff perk callout — the reason this page exists */
-.perk {
-    margin-top: 20px;
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-    padding: 18px 20px;
-    border: 1px solid var(--blue);
-    border-left: 4px solid var(--blue);
-    border-radius: 12px;
-    font-size: 14.5px;
-    line-height: 1.6;
-    color: var(--ink-2);
-    background: color-mix(in srgb, var(--blue) 6%, var(--paper));
-}
-.perk svg {
-    width: 18px;
-    height: 18px;
-    color: var(--blue);
-    flex: 0 0 auto;
-    margin-top: 3px;
-}
-.perk strong { color: var(--ink); font-weight: 700; }
-.perk b { color: var(--blue); font-weight: 700; }
+/* Staff perk callout — card style, blue accent */
+.perk{margin-top:20px;padding:22px 24px;background:var(--tint);border:1px solid var(--rule);border-top:3px solid var(--blue);border-radius:14px;font-size:14.5px;line-height:1.65;color:var(--ink2)}
+.perk-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.perk-head svg{width:18px;height:18px;color:var(--ok);flex:0 0 auto}
+.perk b{color:var(--blue);font-weight:700}
+.perk strong{color:var(--ink);font-weight:700}
 
 /* Prep — compact numbered rows */
-.prep {
-    margin-top: auto;
-    padding-top: clamp(28px, 4vh, 44px);
-}
-.prep .prep-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 8px;
-}
-.prep h2 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 20px;
-    letter-spacing: -0.01em;
-}
-.prep .prep-head span {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--ink-2);
-}
-.prep ol { list-style: none; }
-.prep li {
-    display: flex;
-    gap: 18px;
-    padding: 13px 0;
-    border-top: 1px solid var(--line);
-    font-size: 14.5px;
-    line-height: 1.55;
-    color: var(--ink-2);
-}
-.prep li:last-child { border-bottom: 1px solid var(--line); }
-.prep li b {
-    font-family: var(--font-mono);
-    font-weight: 400;
-    font-size: 12px;
-    color: var(--blue);
-    flex: 0 0 2.2em;
-    padding-top: 2px;
-}
-.prep li strong { color: var(--ink); font-weight: 700; }
+.prep{margin-top:auto;padding-top:clamp(28px,4vh,44px)}
+.prep .prep-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:8px}
+.prep h2{font-family:var(--fd);font-weight:600;font-size:20px;letter-spacing:-.01em}
+.prep .prep-head span{font-size:12px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.08em}
+.prep ol{list-style:none;counter-reset:p}
+.prep li{display:flex;gap:18px;padding:14px 0;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.6;color:var(--ink2);counter-increment:p}
+.prep li:last-child{border-bottom:1px solid var(--rule)}
+.prep li::before{content:counter(p,decimal-leading-zero);font-family:var(--fd);font-weight:600;font-size:15px;color:var(--red);flex:0 0 2em;padding-top:2px}
+.prep li strong{color:var(--ink);font-weight:700}
 
 /* ============================================================
    RIGHT — BOOKING DOCK
    ============================================================ */
-.book {
-    display: flex;
-    flex-direction: column;
-    background: var(--panel);
-}
+.book{display:flex;flex-direction:column;background:var(--tint)}
 
-.book-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--line);
-}
-.book-head .bh {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-2);
-}
-.book-head .bh b {
-    display: block;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 16px;
-    letter-spacing: 0;
-    text-transform: none;
-    color: var(--ink);
-    margin-top: 2px;
-}
-.live {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--green);
-}
-.live::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--green);
-    animation: pulse 2s ease infinite;
-}
-@keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.35; }
-}
+.book-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--rule)}
+.book-head .bh{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.book-head .bh b{display:block;font-family:var(--fd);font-weight:600;font-size:17px;letter-spacing:-.01em;text-transform:none;color:var(--ink);margin-top:2px}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ok)}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 
-.frame-wrap {
-    position: relative;
-    flex: 1;
-    min-height: 1150px;          /* mobile: full height, page scrolls */
-    background: var(--panel);
-}
-@media (min-width: 1020px) {
-    .frame-wrap { min-height: 0; height: auto; }
-}
+.frame-wrap{position:relative;flex:1;min-height:1150px;background:var(--tint)}
+@media(min-width:1020px){.frame-wrap{min-height:0;height:auto}}
 
-.frame-wrap iframe {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-}
+.frame-wrap iframe{position:relative;z-index:1;width:100%;height:100%;border:0;display:block}
 
-.loader {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    display: grid;
-    place-content: center;
-    gap: 14px;
-    justify-items: center;
-    text-align: center;
-    padding: 24px;
-    transition: opacity 0.4s ease;
-}
-.frame-wrap.loaded .loader { opacity: 0; pointer-events: none; }
-.loader .spin {
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    border: 2px solid var(--line);
-    border-top-color: var(--red);
-    animation: rotate 0.9s linear infinite;
-}
-@keyframes rotate { to { transform: rotate(360deg); } }
-.loader p { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); }
-.loader a { color: var(--red); text-decoration: none; }
-.loader a:hover { text-decoration: underline; }
+.loader{position:absolute;inset:0;z-index:0;display:grid;place-content:center;gap:14px;justify-items:center;text-align:center;padding:24px;transition:opacity .4s ease}
+.frame-wrap.loaded .loader{opacity:0;pointer-events:none}
+.loader .spin{width:26px;height:26px;border-radius:50%;border:2px solid var(--rule);border-top-color:var(--red);animation:rotate .9s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.loader p{font-size:13px;color:var(--ink2)}
+.loader a{color:var(--red);font-weight:700;text-decoration:none}
+.loader a:hover{text-decoration:underline}
 
 /* ============================================================
-   FOOTER
+   FOOTER — navy band with cards, matching the main pages
    ============================================================ */
-footer {
-    border-top: 1px solid var(--line);
-    padding: 24px var(--gutter) 32px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 32px;
-    align-items: baseline;
-    justify-content: space-between;
-    font-size: 12.5px;
-    color: var(--ink-2);
-}
-footer .motto {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 17px;
-    color: var(--ink);
-}
-footer .motto span { color: var(--red); }
-footer a {
-    color: var(--ink);
-    text-decoration: none;
-    border-bottom: 1px solid var(--line);
-}
-footer a:hover { color: var(--red); border-color: var(--red); }
-footer .refs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 24px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-}
+footer{background:linear-gradient(180deg,#10203e,#0a1530);border-top:1px solid rgba(255,255,255,.12);color:#aeb7c7;padding:56px 0 24px}
+.fwrap{max-width:1120px;margin-inline:auto;padding-inline:24px}
+.fcards{display:grid;gap:20px;margin-bottom:24px}
+@media(min-width:860px){.fcards{grid-template-columns:1.4fr 1fr}}
+.fcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:26px;box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
+.fcard.a1{border-top:4px solid var(--red)}
+.fcard.a2{border-top:4px solid var(--blue)}
+.fcard .m{font-family:var(--fd);font-size:20px;font-weight:600;color:#fff;margin-bottom:10px}
+.fcard p{color:#c4cfe2;font-size:13.5px;line-height:1.75;max-width:none}
+.fcard a{color:#fff;font-weight:700}
+.fcard strong{color:#fff}
+@media(min-width:860px){.fcard.a2{text-align:right}}
+.fcard.a2 p{margin-bottom:8px}
+.fcred{border-top:1px solid rgba(255,255,255,.12);padding-top:14px;font-size:12px;text-align:center;color:#8b97ab}
 
-/* ============================================================
-   SMALL SCREENS
-   ============================================================ */
-@media (max-width: 1019px) {
-    main { min-height: 0; }
-    .spiel { padding-bottom: 36px; }
+@media(max-width:1019px){main{min-height:0}}
+@media(max-width:640px){
+    :root{--bar:58px}
+    .spiel{padding-inline:16px}
+    .meta>div{flex:1 1 100%}
+    .meta>div+div{border-left:0;border-top:1px solid var(--rule);padding-left:0}
 }
-@media (max-width: 640px) {
-    :root { --mast-h: 58px; }
-    .topbar { padding: 0 16px; }
-    .spiel { padding-inline: 16px; }
-    .meta > div { flex: 1 1 100%; }
-    .meta > div + div {
-        border-left: 0;
-        border-top: 1px solid var(--line);
-        padding-left: 0;
-    }
-    footer { padding-inline: 16px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-    }
-}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 
-<header class="topbar">
-    <a class="wordmark" href="index.html"><i></i>Advantage&nbsp;FS</a>
-    <span class="tag">Protection advice — Hoop staff benefits</span>
-    <div class="top-right">
-        <a class="chip" href="index.html">Back</a>
-        <button class="chip" id="themeToggle" type="button" aria-label="Change colour theme">Theme</button>
+<header class="bar">
+    <div class="w">
+        <a class="brand" href="index.html"><i></i>Advantage&nbsp;FS <span>&times; Hoop Staff</span></a>
+        <span class="tag">Protection advice — Hoop staff benefits</span>
+        <div class="top-right">
+            <a class="cb" href="index.html">Back</a>
+            <button class="ib" id="themeToggle" type="button" aria-label="Switch light or dark theme">
+                <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+                <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg>
+            </button>
+        </div>
     </div>
 </header>
 
@@ -546,11 +202,13 @@ footer .refs {
         </dl>
 
         <div class="perk">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-            <p><b>Your exclusive Hoop staff benefit:</b> we sacrifice a substantial portion of our
-            standard adviser commission to directly reduce your monthly premiums — so you pay
-            <strong>less for the exact same policy than if you applied directly with a provider</strong>,
-            with full underwriting support included.</p>
+            <div class="perk-head">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <b>Your exclusive Hoop staff benefit</b>
+            </div>
+            <p>We sacrifice a substantial portion of our standard adviser commission to directly
+            reduce your monthly premiums — so you pay <strong>less for the exact same policy than
+            if you applied directly with a provider</strong>, with full underwriting support included.</p>
         </div>
 
         <section class="prep" aria-label="Worth having to hand">
@@ -559,10 +217,10 @@ footer .refs {
                 <span>optional</span>
             </div>
             <ol>
-                <li><b>01</b><span><strong>Existing policies &amp; workplace benefits</strong> — provider names, cover amounts, and any employer sick pay or death-in-service details, so cover is built around what you already have.</span></li>
-                <li><b>02</b><span><strong>Your full earnings</strong> — basic salary plus any commission or bonuses, so any recommendation matches your actual take-home pay.</span></li>
-                <li><b>03</b><span><strong>Major outgoings</strong> — mortgage or rent and household bills, to gauge the cover you'd need.</span></li>
-                <li><b>04</b><span><strong>A quiet 20 minutes</strong> — informal call, so a cup of tea helps.</span></li>
+                <li><span><strong>Existing policies &amp; workplace benefits</strong> — provider names, cover amounts, and any employer sick pay or death-in-service details, so cover is built around what you already have.</span></li>
+                <li><span><strong>Your full earnings</strong> — basic salary plus any commission or bonuses, so any recommendation matches your actual take-home pay.</span></li>
+                <li><span><strong>Major outgoings</strong> — mortgage or rent and household bills, to gauge the cover you'd need.</span></li>
+                <li><span><strong>A quiet 20 minutes</strong> — informal call, so a cup of tea helps.</span></li>
             </ol>
         </section>
 
@@ -576,28 +234,36 @@ footer .refs {
         </div>
 
         <div class="frame-wrap" id="frameWrap">
-    <iframe
-        id="bookingFrame"
-        src="https://bookings.cloud.microsoft/book/BookyourHoopStaffappointmentwithLaurence@NETORGFT5872714.onmicrosoft.com/?ismsaljsauthenabled"
-        title="Book a protection appointment with Laurence — Hoop staff"
-        allowfullscreen></iframe>
+            <iframe
+                id="bookingFrame"
+                src="https://bookings.cloud.microsoft/book/BookyourHoopStaffappointmentwithLaurence@NETORGFT5872714.onmicrosoft.com/?ismsaljsauthenabled"
+                title="Book a protection appointment with Laurence — Hoop staff"
+                allowfullscreen></iframe>
 
-    <div class="loader" aria-hidden="true">
-        <div class="spin"></div>
-        <p>Loading calendar — <a href="https://bookings.cloud.microsoft/book/BookyourHoopStaffappointmentwithLaurence@NETORGFT5872714.onmicrosoft.com/?ismsaljsauthenabled" target="_blank" rel="noopener">open in a new tab</a></p>
-    </div>
-</div>
+            <div class="loader" aria-hidden="true">
+                <div class="spin"></div>
+                <p>Loading calendar — <a href="https://bookings.cloud.microsoft/book/BookyourHoopStaffappointmentwithLaurence@NETORGFT5872714.onmicrosoft.com/?ismsaljsauthenabled" target="_blank" rel="noopener">open in a new tab</a></p>
+            </div>
+        </div>
     </aside>
 
 </main>
 
 <footer>
-    <p class="motto">Our Experience. <span>Your Advantage.</span></p>
-    <p>Advantage Financial Solutions, in partnership with Hoop Recruitment for Hoop staff. Advice is free; your commission discount lowers your premiums — you never pay us directly.</p>
-    <div class="refs">
-        <a href="https://advantagefs.co.uk" target="_blank" rel="noopener">advantagefs.co.uk</a>
-        <span>FCA 965036</span>
-        <span>&copy; 2026</span>
+    <div class="fwrap">
+        <div class="fcards">
+            <div class="fcard a1">
+                <p class="m">Our Experience. Your Advantage.</p>
+                <p><strong>Advantage Financial Solutions · FCA 965036</strong><br>Provided in partnership with Hoop Recruitment for Hoop staff. Based in Bristol — advising clients across the UK. Protection advice is completely free. Where a protection policy is arranged, Advantage FS reduces its adviser commission to lower your monthly premiums — you never pay us directly.</p>
+            </div>
+            <div class="fcard a2">
+                <p class="m">Advantage Financial Solutions</p>
+                <p><a href="https://advantagefs.co.uk" target="_blank" rel="noopener">advantagefs.co.uk</a></p>
+                <p>FCA 965036 · Company no. 12291836</p>
+                <p>© 2026 Advantage Financial Solutions</p>
+            </div>
+        </div>
+        <p class="fcred">Created by Gavin Hoffman Web Services</p>
     </div>
 </footer>
 
@@ -608,25 +274,19 @@ footer .refs {
     var root = document.documentElement;
     var themeBtn = document.getElementById('themeToggle');
 
-    /* ---------- Theme: light → dark → fun (shared with index) ---------- */
-    var ORDER = ['light', 'dark', 'fun'];
-    var LABELS = { light: 'Light', dark: 'Dark', fun: 'Fun' };
-
-    function applyTheme(t) {
+    /* ---------- Theme: light/dark, same key + behaviour as the main pages ---------- */
+    function set(t) {
         root.setAttribute('data-theme', t);
-        themeBtn.textContent = 'Theme: ' + LABELS[t];
         try { localStorage.setItem('avs-theme', t); } catch (e) {}
     }
-
-    var saved = null;
-    try { saved = localStorage.getItem('avs-theme'); } catch (e) {}
-    if (ORDER.indexOf(saved) === -1) {
-        saved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var t = null;
+    try { t = localStorage.getItem('avs-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
-    applyTheme(saved);
+    set(t);
     themeBtn.addEventListener('click', function () {
-        var cur = root.getAttribute('data-theme') || 'light';
-        applyTheme(ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length]);
+        set(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     });
 
     /* ---------- Booking iframe loader ---------- */
