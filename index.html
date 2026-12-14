@@ -55,7 +55,7 @@ p{color:var(--ink2)}strong{color:var(--ink)}
 /* path cards overlapping hero */
 .paths{display:grid;gap:20px;margin-top:-84px;position:relative}
 @media(min-width:800px){.paths{grid-template-columns:1fr 1fr}}
-.path{background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--a);border-radius:16px;padding:28px;box-shadow:0 24px 50px -24px rgba(10,18,34,.45)}
+.path{background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--a);border-radius:16px;padding:30px;box-shadow:0 24px 50px -24px rgba(10,18,34,.45)}
 .path h2{font-size:24px;color:var(--a);margin-bottom:10px}
 .path p{font-size:15.5px;margin-bottom:20px}
 .btn{display:inline-block;padding:12px 22px;border-radius:999px;background:var(--a);color:#fff;font-family:var(--fd);font-weight:600;font-size:15px;text-decoration:none}
@@ -63,61 +63,77 @@ p{color:var(--ink2)}strong{color:var(--ink)}
 .more{margin-left:16px;font-weight:700;font-size:14.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--a)}
 
 /* service sections: sticky summary + detail */
-.sec{padding:84px 0 24px}
-.sec+.sec{padding-top:72px}
-.tint{background:var(--tint)}
-.split{display:grid;gap:36px}
-@media(min-width:960px){.split{grid-template-columns:360px 1fr;gap:72px}.side{position:sticky;top:calc(var(--bar) + 28px);align-self:start}}
-.side .chip{margin-bottom:18px}.side .chip img{height:40px}
-.side h2{font-size:clamp(28px,3.2vw,38px);color:var(--a);margin-bottom:16px}
-.side p{margin-bottom:14px;font-size:15.5px}
+.sec{padding:96px 0 32px}
+.sec+.sec{padding-top:80px}
+.tint{background:var(--tint);--card:var(--paper)}
+.split{display:grid;gap:40px}
+@media(min-width:960px){.split{grid-template-columns:360px 1fr;gap:80px}.side{position:sticky;top:calc(var(--bar) + 28px);align-self:start}}
+.side .chip{margin-bottom:20px}.side .chip img{height:40px}
+.side h2{font-size:clamp(28px,3.2vw,38px);color:var(--a);margin-bottom:18px}
+.side p{margin-bottom:16px;font-size:15.5px}
 .quote{font-family:var(--fd);font-weight:500;font-size:19px;line-height:1.4;color:var(--ink)!important;border-left:3px solid var(--a);padding-left:16px}
-.free{display:flex;align-items:center;gap:10px;padding:10px 18px;border:1px solid var(--ok);border-radius:999px;font-weight:700;font-size:14.5px;color:var(--ink);margin:6px 0 18px}
+.free{display:flex;align-items:center;gap:10px;padding:10px 18px;border:1px solid var(--ok);border-radius:999px;font-weight:700;font-size:14.5px;color:var(--ink);margin:6px 0 20px}
 .free svg{width:18px;height:18px;color:var(--ok);flex:0 0 auto}
-.adv{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;margin-top:28px;padding-top:22px;border-top:1px solid var(--rule)}
+.adv{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;margin-top:32px;padding:24px;background:var(--card,var(--tint));border:1px solid var(--rule);border-top:3px solid var(--a);border-radius:16px}
 .adv img{width:72px;height:96px;object-fit:cover;object-position:center 12%;border-radius:10px}
-.adv h3{font-size:19px}.adv small{font-size:13.5px;color:var(--ink2)}
+.adv h3{font-size:19px;color:var(--a)}.adv small{font-size:13.5px;color:var(--ink2)}
 .adv p{grid-column:1/-1;font-size:14.5px;margin:0}
-.det h3{font-size:20px;margin:0 0 6px;padding-top:6px}
-.det>*+h3{margin-top:52px}
-.det>p{max-width:68ch;margin-bottom:8px}
-.rows{list-style:none;border-top:2px solid var(--ink);margin-top:14px}
-.rows li{padding:16px 0;border-bottom:1px solid var(--rule)}
-.rows h4{font-size:16.5px;margin-bottom:3px}.rows p{font-size:15px}
-@media(min-width:700px){.c2{columns:2;column-gap:40px}.c2 li{break-inside:avoid}.c2 li:first-child{padding-top:16px}}
+
+/* detail columns */
+.det h3{font-size:22px;color:var(--a);margin:0 0 4px;padding-top:6px}
+.det>*+h3{margin-top:60px}
+.det>p{max-width:68ch;margin-bottom:6px}
+
+/* card lists */
+.cards{list-style:none;display:grid;gap:16px;margin:20px 0 0;padding:0;grid-template-columns:1fr}
+@media(min-width:720px){.cards{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}}
+.cards li{background:var(--card,var(--tint));border:1px solid var(--rule);border-top:3px solid var(--a);border-radius:14px;padding:20px 22px}
+.cards h4{font-size:16.5px;margin-bottom:5px;color:var(--a)}
+.cards p{font-size:15px}
+
+/* numbered process cards */
 .steps{counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr}
-.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--fd);font-weight:600;font-size:22px;color:var(--a)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:46px 1fr;gap:0 14px;padding:22px 24px}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--fd);font-weight:600;font-size:24px;color:var(--a);line-height:1.25}
 .steps h4,.steps p{grid-column:2}
-.fees{display:grid;gap:0;border:1px solid var(--rule);border-radius:14px;overflow:hidden;margin-top:14px;background:var(--paper)}
-@media(min-width:700px){.fees{grid-template-columns:repeat(3,1fr)}.fees>div+div{border-left:1px solid var(--rule)}}
-.fees>div{padding:20px}.fees>div+div{border-top:1px solid var(--rule)}
-@media(min-width:700px){.fees>div+div{border-top:0}}
+
+/* fee cards */
+.fees{display:grid;gap:16px;margin-top:20px;grid-template-columns:1fr}
+@media(min-width:720px){.fees{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+.fees>div{background:var(--card,var(--tint));border:1px solid var(--rule);border-top:3px solid var(--a);border-radius:14px;padding:22px}
 .fees h4{font-size:15px;color:var(--a);margin-bottom:6px}.fees p{font-size:14.5px}
-.fees .hl{background:color-mix(in srgb,var(--a) 9%,var(--paper))}
+.fees .hl{background:color-mix(in srgb,var(--a) 10%,var(--card,var(--paper)))}
 
 /* why band */
-.why{background:var(--navy);color:#fff;margin-top:72px;padding:76px 0}
+.why{background:var(--navy);color:#fff;margin-top:80px;padding:80px 0}
 .why h2{font-size:clamp(28px,3.6vw,42px);max-width:22ch;margin-bottom:14px}
-.why>.w>p{color:#d7e0ef;max-width:64ch;margin-bottom:36px}
-.pts{display:grid;gap:28px}
+.why h2 em{font-style:normal;color:#8db4ea}
+.why>.w>p{color:#d7e0ef;max-width:64ch;margin-bottom:40px}
+.pts{display:grid;gap:20px}
 @media(min-width:640px){.pts{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1000px){.pts{grid-template-columns:repeat(4,1fr)}}
-.pts>div{border-top:2px solid rgba(255,255,255,.28);padding-top:16px}
+.pts>div{border:1px solid rgba(255,255,255,.16);border-top:3px solid var(--blue);border-radius:16px;background:rgba(255,255,255,.05);padding:24px}
+.pts>div:first-child{border-top-color:var(--red)}
 .pts h3{font-size:17px;margin-bottom:8px;color:#fff}.pts p{font-size:14.5px;color:#c4cfe2}
 .rate{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.rate b{font-family:var(--fd);font-size:34px;line-height:1;font-weight:600}.rate s{text-decoration:none;color:#f5b301;letter-spacing:2px}
+.rate b{font-family:var(--fd);font-size:34px;line-height:1;font-weight:600;color:#fff}.rate s{text-decoration:none;color:#f5b301;letter-spacing:2px}
 .g{display:inline-flex;gap:6px;align-items:center;background:#fff;color:#111;border-radius:8px;padding:4px 10px;font-weight:700;font-size:13px;text-decoration:none}
 .g svg{width:15px;height:15px}
 .pts a.l{display:inline-block;margin-top:10px;color:#fff;font-weight:700;font-size:14.5px;border-bottom:1px solid #fff;text-decoration:none}
 
-footer{background:#080e1b;color:#aeb7c7;padding:40px 0 26px}
-footer .w{display:grid;gap:20px}
-@media(min-width:860px){footer .w{grid-template-columns:1fr auto}}
-footer .m{font-family:var(--fd);font-size:20px;font-weight:600;color:#fff;margin-bottom:8px}
-footer p{color:#aeb7c7;font-size:13px;line-height:1.7;max-width:72ch}footer a{color:#fff;font-weight:700}footer strong{color:#fff}
-footer .r{text-align:left}@media(min-width:860px){footer .r{text-align:right}}
-footer .c{grid-column:1/-1;border-top:1px solid #1f2735;padding-top:14px;font-size:12px;text-align:center;max-width:none}
+/* footer: blue band with card content */
+footer{background:linear-gradient(180deg,#10203e,#0a1530);border-top:1px solid rgba(255,255,255,.12);color:#aeb7c7;padding:64px 0 28px}
+.fcards{display:grid;gap:20px;margin-bottom:28px}
+@media(min-width:860px){.fcards{grid-template-columns:1.4fr 1fr}}
+.fcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:28px;box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
+.fcard.a1{border-top:4px solid var(--red)}
+.fcard.a2{border-top:4px solid var(--blue)}
+.fcard .m{font-family:var(--fd);font-size:21px;font-weight:600;color:#fff;margin-bottom:10px}
+.fcard p{color:#c4cfe2;font-size:14px;line-height:1.75;max-width:none}
+.fcard a{color:#fff;font-weight:700}footer strong,.fcard strong{color:#fff}
+@media(min-width:860px){.fcard.a2{text-align:right}}
+.fcard.a2 p{margin-bottom:8px}
+.fcred{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font-size:12px;text-align:center;color:#8b97ab}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -153,7 +169,7 @@ footer .c{grid-column:1/-1;border-top:1px solid #1f2735;padding-top:14px;font-si
     <img class="hero-img" src="hoop-advantage.png" alt="Hoop Recruitment in partnership with Advantage Protection and Advantage Mortgage Advice">
   </div>
 </section>
-  
+
 <div class="w">
   <div class="paths">
     <article class="path">
@@ -176,7 +192,7 @@ footer .c{grid-column:1/-1;border-top:1px solid #1f2735;padding-top:14px;font-si
       <span class="chip"><img src="bbb.png" alt="Advantage Protection" loading="lazy"></span>
       <h2>Protection Service Summary</h2>
       <p class="quote">As a self-employed professional, navigating financial security without corporate employee benefits requires a tailored approach.</p>
-      <p style="margin-top:16px">Because independent working means you do not receive employer-funded sick pay or death-in-service benefits, a specialist advisory service is available to help you explore how to protect yourself and your family financially. This includes looking at ways to maintain a reliable income if an injury or illness stops you from working, ensuring your home and mortgage are covered if the unexpected happens, and providing lump-sum financial security for your loved ones.</p>
+      <p style="margin-top:18px">Because independent working means you do not receive employer-funded sick pay or death-in-service benefits, a specialist advisory service is available to help you explore how to protect yourself and your family financially. This includes looking at ways to maintain a reliable income if an injury or illness stops you from working, ensuring your home and mortgage are covered if the unexpected happens, and providing lump-sum financial security for your loved ones.</p>
       <p>Through our partnership with Advantage Financial Solutions, you have access to expert protection advice from <strong>Laurence</strong>, a specialist financial adviser dedicated to helping locums and self-employed individuals protect their income and families.</p>
       <div class="free"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>This advisory service is completely free.</div>
       <a class="btn" href="https://advantageprotection.github.io/Hoop_Services/booking_page_protection.html" target="_blank" rel="noopener">Book your Protection appointment</a>
@@ -189,7 +205,7 @@ footer .c{grid-column:1/-1;border-top:1px solid #1f2735;padding-top:14px;font-si
 
     <div class="det">
       <h3>Who this service is most useful for</h3>
-      <ul class="rows">
+      <ul class="cards">
         <li><h4>New to self-employment</h4><p>Ideal for those who have recently transitioned out of permanent employment and want to understand the different ways to protect themselves financially now that standard workplace benefits and sick pay are gone.</p></li>
         <li><h4>Reviewing existing cover</h4><p>Essential for anyone who holds protection policies taken out during previous employment but has not reviewed them since becoming self-employed.</p></li>
         <li><h4>Optimising current policies</h4><p>Suited for individuals who want to explore how to make their existing cover more comprehensive and cost-effective, ensuring it matches their current way of working.</p></li>
@@ -197,7 +213,7 @@ footer .c{grid-column:1/-1;border-top:1px solid #1f2735;padding-top:14px;font-si
 
       <h3>Income protection: a key focus</h3>
       <p>For most locums and contractors, Income Protection is the most valuable safety net you can have. Because your earnings depend entirely on the shifts you work, losing your health means losing your income overnight. Here is why income protection is such a powerful tool for self-employed professionals:</p>
-      <ul class="rows c2">
+      <ul class="cards">
         <li><h4>Replaces your lost earnings</h4><p>If an accident or illness stops you from working shifts, the policy pays out a regular, tax-free monthly income to keep your household afloat.</p></li>
         <li><h4>Covers all your financial commitments</h4><p>It ensures that your mortgage or rent, utility bills, food, and daily living costs are taken care of without dipping into your savings.</p></li>
         <li><h4>Tailored to how you work</h4><p>Policies can be structured around your specific earnings, waiting periods, and budget, meaning you only pay for the exact cover level you need.</p></li>
@@ -205,7 +221,7 @@ footer .c{grid-column:1/-1;border-top:1px solid #1f2735;padding-top:14px;font-si
       </ul>
 
       <h3>How the advisory process works</h3>
-      <ol class="rows steps">
+      <ol class="cards steps">
         <li><h4>Initial 20-minute call</h4><p>A brief, informal discussion to understand your current situation. Laurence will give a comprehensive overview of all the options available for Income Protection, Life Insurance &amp; Critical Illness Cover. Having details of any existing policies to hand is useful for the call (but not essential).</p></li>
         <li><h4>Tailored market research</h4><p>Laurence conducts independent research across the market to find which providers offer the most comprehensive and cost-effective cover based on your health, earnings, and lifestyle.</p></li>
         <li><h4>Options &amp; recommendations summary</h4><p>You receive a comprehensive summary of the research and different options available. This is useful to understand the different variables that affect the cost of the different policies. Laurence will then help tailor policies to suit your exact budget and requirements.</p></li>
@@ -216,7 +232,7 @@ footer .c{grid-column:1/-1;border-top:1px solid #1f2735;padding-top:14px;font-si
 </section>
 
 <!-- MORTGAGE -->
-<section class="sec tint mort" id="mortgage" style="margin-top:72px;padding-bottom:84px">
+<section class="sec tint mort" id="mortgage" style="margin-top:80px;padding-bottom:96px">
   <div class="w split">
     <div class="side">
       <span class="chip"><img src="aaa.png" alt="Advantage Mortgage Advice" loading="lazy"></span>
@@ -235,17 +251,17 @@ footer .c{grid-column:1/-1;border-top:1px solid #1f2735;padding-top:14px;font-si
       </div>
 
       <h3>Our services at a glance</h3>
-      <ul class="rows c2">
+      <ul class="cards">
         <li><h4>Looking to buy my first home</h4><p>We work out what you can borrow on locum or contract income, secure your Agreement in Principle, and guide you all the way from offer to keys in hand.</p></li>
         <li><h4>Looking to move home</h4><p>Whether you're upsizing, downsizing, or relocating, we port your existing deal or find a better one, and handle the whole chain on your behalf.</p></li>
         <li><h4>Remortgage</h4><p>When your current deal ends, we search the market for a better rate — potentially saving you hundreds of pounds a year on your repayments.</p></li>
         <li><h4>Buy to let</h4><p>Thinking about renting out a property? We find lenders who understand rental income calculations and structure your investment borrowing correctly.</p></li>
-        <li><h4>Commercial/Bridging finance</h4><p>For premises, business premises, or short-term funding gaps, we arrange commercial and bridging finance tailored to your timescale and circumstances.</p></li>
+        <li><h4>Commercial / bridging finance</h4><p>For premises, business premises, or short-term funding gaps, we arrange commercial and bridging finance tailored to your timescale and circumstances.</p></li>
         <li><h4>Equity release</h4><p>If you're older and want to unlock money tied up in your home, we explain all your options clearly, with no obligation and no jargon.</p></li>
       </ul>
 
       <h3>Who this service is most useful for</h3>
-      <ul class="rows">
+      <ul class="cards">
         <li><h4>First-time buyers &amp; initial enquiries</h4><p>Ideal if you are taking your first steps towards buying a home and want to understand how much you can borrow based on your day rate, shift history, or annual accounts.</p></li>
         <li><h4>Moving home or remortgaging</h4><p>Suited for existing homeowners looking to move or secure a better rate when an existing deal finishes, without getting stuck in high-street underwriting red tape.</p></li>
         <li><h4>Complex earnings &amp; contractors</h4><p>Perfect for locums with varying income streams, short contract histories, or day-rate structures that standard bank calculators fail to evaluate correctly.</p></li>
@@ -253,7 +269,7 @@ footer .c{grid-column:1/-1;border-top:1px solid #1f2735;padding-top:14px;font-si
 
       <h3>Why specialist mortgage advice matters</h3>
       <p>For self-employed professionals and contractors, securing a mortgage isn't just about how much you earn — it is about how your income is assessed:</p>
-      <ul class="rows c2">
+      <ul class="cards">
         <li><h4>Day rate &amp; contract assessment</h4><p>Specialist lenders can base borrowing power on your daily contract rate rather than relying strictly on two or three years of submitted accounts.</p></li>
         <li><h4>Navigating income variations</h4><p>Advisers know which lenders are comfortable with gaps between locum contracts, short contract histories, or flexible working hours.</p></li>
         <li><h4>Cutting through red tape</h4><p>By placing your application with lenders who understand your employment model, you avoid unnecessary delays, automatic declines, or lower borrowing limits from automated high-street scoring.</p></li>
@@ -261,7 +277,7 @@ footer .c{grid-column:1/-1;border-top:1px solid #1f2735;padding-top:14px;font-si
       </ul>
 
       <h3>How the mortgage process works</h3>
-      <ol class="rows steps">
+      <ol class="cards steps">
         <li><h4>Initial free consultation</h4><p>A quick, informal discussion with a specialist mortgage adviser to review your career setup, contract structure, and homebuying goals.</p></li>
         <li><h4>Borrowing assessment &amp; market research</h4><p>The team analyses your specific income setup across the market to determine maximum borrowing capacity and locate lenders offering the best rates for your scenario.</p></li>
         <li><h4>Agreement in principle (AIP)</h4><p>Once the right lender and strategy are identified, your adviser secures an Agreement in Principle, allowing you to make offers on properties with confidence.</p></li>
@@ -274,7 +290,7 @@ footer .c{grid-column:1/-1;border-top:1px solid #1f2735;padding-top:14px;font-si
 <!-- WHY -->
 <section class="why" id="why" style="margin-top:0">
   <div class="w">
-    <h2>Why choose Advantage Financial Solutions?</h2>
+    <h2>Why choose <em>Advantage Financial Solutions?</em></h2>
     <p>Navigating financial services as a locum requires an adviser who understands non-standard working models and has access to the right solutions. Here is why this partnership provides the best support for your mortgage and protection needs:</p>
     <div class="pts">
       <div><h3>Truly independent &amp; whole-of-market access</h3><p>Unlike bank advisers restricted to single-brand products, Advantage searches the entire UK market to secure rates and terms tailored to self-employed professionals.</p></div>
@@ -296,12 +312,19 @@ footer .c{grid-column:1/-1;border-top:1px solid #1f2735;padding-top:14px;font-si
 
 <footer>
   <div class="w">
-    <div>
-      <p class="m">Our Experience. Your Advantage.</p>
-      <p><strong>Advantage Financial Solutions · FCA 965036</strong><br>Provided in partnership with Hoop Recruitment. Based in Bristol — advising clients across the UK. Your home may be repossessed if you do not keep up repayments on your mortgage. Protection advice and initial mortgage consultations are free. A discounted broker fee of £250 applies only if you proceed with a full mortgage application; if a protection policy is arranged, Advantage FS is paid commission by the provider — never by you.</p>
+    <div class="fcards">
+      <div class="fcard a1">
+        <p class="m">Our Experience. Your Advantage.</p>
+        <p><strong>Advantage Financial Solutions · FCA 965036</strong><br>Provided in partnership with Hoop Recruitment. Based in Bristol — advising clients across the UK. Your home may be repossessed if you do not keep up repayments on your mortgage. Protection advice and initial mortgage consultations are free. A discounted broker fee of £250 applies only if you proceed with a full mortgage application; if a protection policy is arranged, Advantage FS is paid commission by the provider — never by you.</p>
+      </div>
+      <div class="fcard a2">
+        <p class="m">Advantage Financial Solutions</p>
+        <p><a href="https://advantagefs.co.uk" target="_blank" rel="noopener">advantagefs.co.uk</a></p>
+        <p>FCA 965036 · Company no. 12291836</p>
+        <p>© 2026 Advantage Financial Solutions</p>
+      </div>
     </div>
-    <div class="r"><p><a href="https://advantagefs.co.uk" target="_blank" rel="noopener">advantagefs.co.uk</a><br>FCA 965036 · Company no. 12291836<br>© 2026 Advantage Financial Solutions</p></div>
-    <p class="c">Created by Gavin Hoffman Web Services</p>
+    <p class="fcred">Created by Gavin Hoffman Web Services</p>
   </div>
 </footer>
 
