@@ -1,1 +1,478 @@
 
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f1b33">
+<meta name="description" content="Request a free mortgage appointment with the Advantage Financial Solutions specialist team — exclusive to Hoop staff, with a £0 broker fee now and for life.">
+<title>Request a Mortgage Appointment — Hoop Staff × Advantage FS</title>
+
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   HOOP STAFF × ADVANTAGE FS · MORTGAGE BOOKING · V2
+   Restyled to match the main Hoop × Advantage staff pages:
+   same tokens, fonts, top bar, cards and footer.
+   The "booking widget" is a contact form that opens a
+   pre-filled email to Gavin on submit.
+   ============================================================ */
+
+:root{color-scheme:light;--paper:#fff;--tint:#f3f6fb;--ink:#111827;--ink2:#4b5563;--rule:#e5e8ee;--navy:#0f1b33;
+--red:#d81b3c;--blue:#3b67a8;--ok:#0b7c49;--a:var(--blue);--fd:'Clash Display',system-ui,sans-serif;--fb:'Satoshi',system-ui,sans-serif;--bar:64px}
+[data-theme="dark"]{color-scheme:dark;--paper:#0e1116;--tint:#141922;--ink:#f3f4f6;--ink2:#b7beca;--rule:#262c36;--red:#ff6a82;--blue:#8db4ea;--ok:#5fe0a3;--navy:#0a1222}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--fb);font-size:16px;line-height:1.65;color:var(--ink);background:var(--paper);padding-top:var(--bar);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+img{max-width:100%;display:block}
+::selection{background:var(--blue);color:#fff}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:4px}
+
+/* ============================================================
+   TOP BAR — matches the main pages' fixed bar
+   ============================================================ */
+.bar{position:fixed;inset:0 0 auto;height:var(--bar);z-index:50;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
+.bar .w{max-width:1120px;margin-inline:auto;height:100%;display:flex;align-items:center;gap:18px;padding-inline:24px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--fd);font-weight:600;font-size:15px;color:var(--ink)}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--blue);flex:0 0 auto}
+.tag{font-size:13px;font-weight:500;color:var(--ink2)}
+@media(max-width:860px){.tag{display:none}}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.cb{padding:9px 18px;border-radius:999px;font-family:var(--fd);font-weight:600;font-size:14px;color:#fff;text-decoration:none;white-space:nowrap;background:var(--blue)}
+.cb:hover{filter:brightness(1.1)}
+[data-theme="dark"] .cb{color:#0e1116}
+.ib{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+.ib svg{width:17px;height:17px}.moon{display:none}
+[data-theme="dark"] .moon{display:block}[data-theme="dark"] .sun{display:none}
+@media(max-width:520px){.bar .w{gap:8px;padding-inline:16px}.cb{padding:8px 13px;font-size:13px}}
+
+/* ============================================================
+   LAYOUT SHELL
+   ============================================================ */
+.shell{max-width:1000px;margin-inline:auto;padding-inline:24px}
+
+/* ============================================================
+   PAGE HEAD
+   ============================================================ */
+.page-head{padding-block:clamp(32px,5vh,60px) 26px}
+
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:18px}
+.eyebrow::before{content:"";width:24px;height:2px;background:var(--blue);flex:0 0 auto}
+.eyebrow b{color:var(--red);font-weight:700}
+
+.page-head h1{font-family:var(--fd);font-weight:600;font-size:clamp(34px,5vw,56px);line-height:1.1;letter-spacing:-.03em;color:var(--ink);text-wrap:balance;margin-bottom:18px}
+.page-head h1 em{font-style:normal;color:var(--blue)}
+
+.page-head .standfirst{max-width:58ch;font-size:clamp(15.5px,1.3vw,17.5px);line-height:1.75;color:var(--ink2);text-wrap:pretty}
+.page-head .standfirst strong{color:var(--ink);font-weight:700}
+
+.page-head .assist{margin-top:14px;font-size:15px;color:var(--ink2)}
+.page-head .assist a{color:var(--blue);font-weight:700;text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:2px}
+.page-head .assist a:hover{filter:brightness(1.15)}
+
+/* ============================================================
+   STAFF PERK CALLOUT — card style, red accent
+   ============================================================ */
+.perk{margin-bottom:clamp(28px,4vh,40px);padding:22px 24px;background:var(--tint);border:1px solid var(--rule);border-top:3px solid var(--red);border-radius:14px}
+.perk-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.perk-head svg{width:18px;height:18px;color:var(--ok);flex:0 0 auto}
+.perk b{color:var(--red);font-weight:700}
+.perk p{font-size:14.5px;line-height:1.65;color:var(--ink2)}
+.perk strong{color:var(--ink);font-weight:700}
+
+/* ============================================================
+   CONTACT FORM — the mortgage "booking widget"
+   ============================================================ */
+.contact-panel{margin-bottom:clamp(40px,6vh,64px)}
+
+.form-grid{display:grid;gap:18px}
+@media(min-width:700px){.form-grid{grid-template-columns:1fr 1fr}.form-grid .full{grid-column:1/-1}}
+
+.field label{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink);margin-bottom:7px}
+.field .req{color:var(--red)}
+
+.field input,
+.field select,
+.field textarea{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid var(--rule);
+    border-radius:10px;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--fb);
+    font-size:15px;
+    line-height:1.5;
+    transition:border-color .2s,box-shadow .2s;
+}
+[data-theme="dark"] .field input,
+[data-theme="dark"] .field select,
+[data-theme="dark"] .field textarea{background:var(--tint)}
+.field input::placeholder,
+.field textarea::placeholder{color:var(--ink2);opacity:.55}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)}
+
+.field textarea{resize:vertical;min-height:96px}
+
+.field select{
+    appearance:none;-webkit-appearance:none;
+    background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);
+    background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;
+    background-size:5px 5px;
+    background-repeat:no-repeat;
+    padding-right:40px;
+}
+
+/* "Other" reveal */
+.other-wrap{margin-top:12px}
+.other-wrap[hidden]{display:none}
+.other-wrap label{margin-bottom:7px}
+
+/* Submit + confirmation */
+.submit-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+
+.submit-btn{
+    display:inline-flex;align-items:center;gap:11px;
+    padding:13px 26px;border:0;border-radius:999px;
+    background:var(--blue);color:#fff;
+    font-family:var(--fd);font-size:15px;font-weight:600;
+    cursor:pointer;text-decoration:none;
+    transition:filter .2s,transform .2s;
+}
+.submit-btn svg{width:15px;height:15px;flex:0 0 auto}
+.submit-btn:hover{filter:brightness(1.1)}
+.submit-btn:active{transform:scale(.98)}
+[data-theme="dark"] .submit-btn{color:#0e1116}
+
+.confirm{margin-top:22px;padding:18px 20px;background:color-mix(in srgb,var(--ok) 8%,var(--paper));border:1px solid var(--ok);border-left:4px solid var(--ok);border-radius:13px}
+.confirm[hidden]{display:none}
+.confirm p{font-size:14.5px;color:var(--ink2)}
+.confirm strong{color:var(--ink);font-weight:700}
+.confirm a{color:var(--ok);font-weight:700;text-decoration:none;border-bottom:1px solid var(--ok);padding-bottom:2px}
+.confirm a:hover{filter:brightness(1.15)}
+
+/* ============================================================
+   FOOTER — navy band with cards, matching the main pages
+   ============================================================ */
+footer{background:linear-gradient(180deg,#10203e,#0a1530);border-top:1px solid rgba(255,255,255,.12);color:#aeb7c7;padding:56px 0 24px}
+.fwrap{max-width:1120px;margin-inline:auto;padding-inline:24px}
+.fcards{display:grid;gap:20px;margin-bottom:24px}
+@media(min-width:860px){.fcards{grid-template-columns:1.4fr 1fr}}
+.fcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:26px;box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
+.fcard.a1{border-top:4px solid var(--blue)}
+.fcard.a2{border-top:4px solid var(--red)}
+.fcard .m{font-family:var(--fd);font-size:20px;font-weight:600;color:#fff;margin-bottom:10px}
+.fcard p{color:#c4cfe2;font-size:13.5px;line-height:1.75;max-width:none}
+.fcard a{color:#fff;font-weight:700}
+.fcard strong{color:#fff}
+@media(min-width:860px){.fcard.a2{text-align:right}}
+.fcard.a2 p{margin-bottom:8px}
+.fcred{border-top:1px solid rgba(255,255,255,.12);padding-top:14px;font-size:12px;text-align:center;color:#8b97ab}
+
+@media(max-width:640px){:root{--bar:58px}.shell{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header class="bar">
+    <div class="w">
+        <a class="brand" href="index.html"><i></i>Advantage&nbsp;FS <span>&times; Hoop Staff</span></a>
+        <span class="tag">Mortgage advice — Hoop staff benefits</span>
+        <div class="top-right">
+            <a class="cb" href="index.html">Back</a>
+            <button class="ib" id="themeToggle" type="button" aria-label="Switch light or dark theme">
+                <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+                <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="shell">
+
+    <!-- ============ PAGE HEAD ============ -->
+    <section class="page-head">
+        <p class="eyebrow">Mortgage Services &middot; Free Appointment Request <b>&middot; Hoop staff exclusive</b></p>
+        <h1>Request your mortgage <em>appointment</em>.</h1>
+        <p class="standfirst">
+            Please complete the contact form below; we will check our mortgage advisers'
+            availability and send confirmation of your appointment. As a member of the
+            Hoop team, your advice is <strong>completely free</strong> and your
+            <strong>standard &pound;500 broker fee is removed</strong> — you pay <strong>&pound;0</strong>
+            to progress a full mortgage application.
+        </p>
+        <p class="assist">
+            If you need any assistance with your booking, please email:
+            <a href="mailto:gavin@advantagefs.co.uk">gavin@advantagefs.co.uk</a>
+        </p>
+    </section>
+
+    <!-- ============ STAFF PERK CALLOUT ============ -->
+    <div class="perk">
+        <div class="perk-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <b>Your exclusive Hoop staff benefit</b>
+        </div>
+        <p>Our standard <strong>&pound;500 broker fee is removed completely</strong>, so you pay
+        <strong>&pound;0</strong> to progress your mortgage — and once you're with us, every future
+        service (remortgaging, rate switches, moving home, additional borrowing) remains
+        <strong>free for life</strong>.</p>
+    </div>
+
+    <!-- ============ CONTACT FORM ============ -->
+    <section class="contact-panel" aria-label="Mortgage appointment contact form">
+        <form id="contactForm" novalidate>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label for="fName">Name</label>
+                    <input type="text" id="fName" name="name" autocomplete="name" placeholder="Your full name">
+                </div>
+
+                <div class="field">
+                    <label for="fEmail">Email Address <span class="req" aria-hidden="true">*</span></label>
+                    <input type="email" id="fEmail" name="email" autocomplete="email" required placeholder="you@example.com">
+                </div>
+
+                <div class="field">
+                    <label for="fPhone">Phone Number <span class="req" aria-hidden="true">*</span></label>
+                    <input type="tel" id="fPhone" name="phone" autocomplete="tel" inputmode="tel" required placeholder="Your contact number">
+                </div>
+
+                <div class="field">
+                    <label for="fAdviser">Hoop department or line manager</label>
+                    <input type="text" id="fAdviser" name="hoopAdviser" placeholder="e.g. Resourcing — Jane Smith (optional)">
+                </div>
+
+                <div class="field full">
+                    <label for="fRequirement">Please provide a brief summary of your requirements <span class="req" aria-hidden="true">*</span></label>
+                    <select id="fRequirement" name="requirement" required>
+                        <option value="" selected disabled>Please select&hellip;</option>
+                        <option>General Advice</option>
+                        <option>Looking to buy my first home</option>
+                        <option>Looking to move home</option>
+                        <option>Remortgage</option>
+                        <option>Buy to let</option>
+                        <option>Commercial/Bridging finance</option>
+                        <option>Equity release</option>
+                        <option>Product transfer</option>
+                        <option>Second opinion — checking my current deal</option>
+                        <option>Other</option>
+                    </select>
+
+                    <div class="other-wrap" id="otherWrap" hidden>
+                        <label for="fOther">Please give brief details <span class="req" aria-hidden="true">*</span></label>
+                        <input type="text" id="fOther" name="otherDetail" placeholder="Tell us briefly what you need">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="fIdeal">Ideal appointment day/time <span class="req" aria-hidden="true">*</span></label>
+                    <input type="text" id="fIdeal" name="idealTime" required placeholder="e.g. Tuesday 15th September @ 6pm">
+                </div>
+
+                <div class="field">
+                    <label for="fAvailability">Summary of availability</label>
+                    <input type="text" id="fAvailability" name="availability" placeholder="Any other times that suit you (optional)">
+                </div>
+
+                <div class="field full">
+                    <label for="fChallenges">Do you have any specific mortgage challenges you would like help with</label>
+                    <input type="text" id="fChallenges" name="challenges" placeholder="e.g. how lenders assess salary plus commission and bonuses, saving for a deposit">
+                </div>
+
+                <div class="field full">
+                    <label for="fComments">Additional comments</label>
+                    <textarea id="fComments" name="additionalComments" placeholder="Anything else you'd like us to know (optional)"></textarea>
+                </div>
+
+                <div class="field full submit-row">
+                    <button class="submit-btn" type="submit">
+                        Send appointment request
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="confirm" id="confirmBox" hidden aria-live="polite">
+                <p>
+                    <strong>Almost there.</strong> Your email app should now be open with the
+                    request pre-filled — just press send.
+                    <span id="confirmFallback">Nothing happened?
+                        <a id="manualLink" href="#">Open the pre-filled email manually</a>.
+                    </span>
+                </p>
+            </div>
+        </form>
+    </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+    <div class="fwrap">
+        <div class="fcards">
+            <div class="fcard a1">
+                <p class="m">Our Experience. Your Advantage.</p>
+                <p><strong>Advantage Financial Solutions · FCA 965036</strong><br>Provided in partnership with Hoop Recruitment for Hoop staff. Based in Bristol — advising clients across the UK. Your home may be repossessed if you do not keep up repayments on your mortgage. Initial mortgage consultations are free; for Hoop staff the standard &pound;500 broker fee is removed, so you pay &pound;0 to progress a full mortgage application, and all future mortgage services remain free of charge.</p>
+            </div>
+            <div class="fcard a2">
+                <p class="m">Advantage Financial Solutions</p>
+                <p><a href="https://advantagefs.co.uk" target="_blank" rel="noopener">advantagefs.co.uk</a></p>
+                <p>FCA 965036 · Company no. 12291836</p>
+                <p>&copy; 2026 Advantage Financial Solutions</p>
+            </div>
+        </div>
+        <p class="fcred">Created by Gavin Hoffman Web Services</p>
+    </div>
+</footer>
+
+<script>
+(function () {
+    'use strict';
+
+    /* ---------- Theme: light/dark, same key + behaviour as the main pages ---------- */
+    var root = document.documentElement;
+    var themeBtn = document.getElementById('themeToggle');
+
+    function set(t) {
+        root.setAttribute('data-theme', t);
+        try { localStorage.setItem('avs-theme', t); } catch (e) {}
+    }
+    var t = null;
+    try { t = localStorage.getItem('avs-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    set(t);
+    themeBtn.addEventListener('click', function () {
+        set(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    /* ---------- "Other" reveal ---------- */
+    var reqSelect = document.getElementById('fRequirement');
+    var otherWrap = document.getElementById('otherWrap');
+    var otherInput = document.getElementById('fOther');
+
+    reqSelect.addEventListener('change', function () {
+        var isOther = reqSelect.value === 'Other';
+        otherWrap.hidden = !isOther;
+        otherInput.required = isOther;
+        if (!isOther) { otherInput.value = ''; }
+    });
+
+    /* ---------- Build & open the pre-filled email ---------- */
+    var form = document.getElementById('contactForm');
+    var confirmBox = document.getElementById('confirmBox');
+    var confirmFallback = document.getElementById('confirmFallback');
+    var manualLink = document.getElementById('manualLink');
+
+    var RECIPIENTS = 'gavin@advantagefs.co.uk';
+
+    function val(id) {
+        var el = document.getElementById(id);
+        return el ? el.value.trim() : '';
+    }
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        /* Validate (we use novalidate so we control the UX) */
+        var invalid = [];
+        var requiredIds = ['fEmail', 'fPhone', 'fRequirement', 'fIdeal'];
+        if (!otherWrap.hidden) { requiredIds.push('fOther'); }
+
+        requiredIds.forEach(function (id) {
+            var el = document.getElementById(id);
+            var bad = !el.value.trim() ||
+                (id === 'fEmail' && !/^\S+@\S+\.\S+$/.test(el.value.trim()));
+            el.style.borderColor = bad ? 'var(--red)' : '';
+            if (bad) { invalid.push(el); }
+        });
+
+        if (invalid.length) {
+            invalid[0].focus();
+            confirmBox.hidden = true;
+            return;
+        }
+
+        /* Compose the body */
+        var lines = [
+            '==============================================',
+            '  A D V A N T A G E   F I N A N C I A L',
+            '  S O L U T I O N S',
+            '  Our Experience. Your Advantage.',
+            '==============================================',
+            '',
+            'MORTGAGE APPOINTMENT REQUEST — HOOP STAFF',
+            '',
+            'Just hit send on this email and you\u2019ll receive an',
+            'appointment confirmation within 1 hour. \u2705',
+            '',
+            'All initial advice is completely free of charge.',
+            'As a Hoop staff member, the standard \u00a3500 broker',
+            'fee is removed \u2014 you pay \u00a30 to progress a full',
+            'mortgage application, and all future mortgage',
+            'services remain free for life.',
+            '',
+            'If you need any assistance with your booking,',
+            'please email gavin@advantagefs.co.uk',
+            '',
+            '----------------------------------------------',
+            '',
+            'Name: ' + (val('fName') || 'Not provided'),
+            'Email: ' + val('fEmail'),
+            'Phone: ' + val('fPhone'),
+            'Hoop department/manager: ' + (val('fAdviser') || 'Not provided'),
+            'Requirement: ' + reqSelect.value
+        ];
+        if (!otherWrap.hidden && otherInput.value.trim()) {
+            lines.push('Other details: ' + otherInput.value.trim());
+        }
+        lines.push('Ideal appointment day/time: ' + val('fIdeal'));
+        lines.push('Summary of availability: ' + (val('fAvailability') || 'Not provided'));
+        lines.push('Do you have any specific mortgage challenges you would like help with: ' + (val('fChallenges') || 'Not provided'));
+        lines.push('Additional comments: ' + (val('fComments') || 'Not provided'));
+        lines.push('');
+        lines.push('----------------------------------------------');
+        lines.push('');
+        lines.push('FCA regulatory information:');
+        lines.push('');
+        lines.push('Advantage Financial Solutions is authorised and regulated by the Financial Conduct Authority (FCA 965036). Registered in England & Wales, company no. 12291836.');
+        lines.push('');
+        lines.push('Your home may be repossessed if you do not keep up repayments on your mortgage.');
+        lines.push('');
+        lines.push('Initial mortgage consultations are free of charge. For Hoop staff, the standard \u00a3500 broker fee is removed, so you pay \u00a30 to progress a full mortgage application; all future mortgage services remain free of charge.');
+        lines.push('');
+        lines.push('Based in Bristol \u2014 advising clients across the UK. Provided in partnership with Hoop Recruitment for Hoop staff.');
+        lines.push('');
+        lines.push('advantagefs.co.uk');
+        lines.push('');
+        lines.push('If you need any assistance with your booking, please email gavin@advantagefs.co.uk');
+
+        var subject = 'Hoop Staff - Mortgage appointment request';
+        var href = 'mailto:' + RECIPIENTS +
+            '?subject=' + encodeURIComponent(subject) +
+            '&body=' + encodeURIComponent(lines.join('\r\n'));
+
+        /* Open the visitor's email app */
+        window.location.href = href;
+
+        /* Confirmation + manual fallback */
+        manualLink.href = href;
+        confirmFallback.style.display = '';
+        confirmBox.hidden = false;
+        confirmBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+})();
+</script>
+</body>
+</html>
