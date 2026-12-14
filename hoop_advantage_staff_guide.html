@@ -41,13 +41,16 @@ p{color:var(--ink2)}strong{color:var(--ink)}
 .nav.open{display:flex}.nav a{padding:12px}.cta{margin-left:auto}#menu{display:grid}}
 @media(max-width:520px){.bar .w{gap:8px}.chip{padding:4px 8px}.chip img{height:22px}.cb .l{display:none}.cb{padding:8px 13px;font-size:13px}#theme{display:none}}
 
-/* hero: large logo on top, spacious centred text below */
-.hero{background:radial-gradient(circle at 90% 0,rgba(216,27,60,.4),transparent 45%),radial-gradient(circle at 0 100%,rgba(59,103,168,.45),transparent 50%),var(--navy);color:#fff;padding:88px 0 150px;text-align:center}
-.hero .w{max-width:780px}
-.hero-img{width:100%;height:auto;max-width:620px;margin:0 auto 52px;border-radius:22px;box-shadow:0 34px 70px -24px rgba(0,0,0,.55)}
-.hero h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.03em;max-width:none;margin-bottom:30px;line-height:1.12}
-.hero h1 span{display:block;font-size:.55em;font-weight:500;letter-spacing:-.015em;color:#ffb3c0;margin-top:16px;line-height:1.3}
-.hero p{color:#d7e0ef;font-size:clamp(16px,1.5vw,18.5px);max-width:58ch;margin-inline:auto;line-height:1.85;text-align:center}
+/* hero: text left, large partnership logo right */
+.hero{background:radial-gradient(circle at 90% 0,rgba(216,27,60,.4),transparent 45%),radial-gradient(circle at 0 100%,rgba(59,103,168,.45),transparent 50%),var(--navy);color:#fff;padding:72px 0 130px}
+.hero .w{display:grid;gap:44px;align-items:center}
+@media(min-width:960px){.hero .w{grid-template-columns:1.15fr .85fr}}
+.hero h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.03em;max-width:16ch;margin-bottom:24px;line-height:1.12;text-align:left}
+.hero h1 span{display:block;font-size:.55em;font-weight:500;letter-spacing:-.015em;color:#ffb3c0;margin-top:16px;max-width:none;line-height:1.3}
+.hero p{color:#d7e0ef;font-size:clamp(16px,1.5vw,18.5px);max-width:60ch;text-align:left;line-height:1.8}
+.hero strong{color:#fff}
+.hero-img{width:100%;height:auto;max-width:520px;justify-self:end;border-radius:22px;box-shadow:0 34px 70px -24px rgba(0,0,0,.55)}
+@media(max-width:959px){.hero-img{max-width:440px;margin-inline:auto}}
 
 /* path cards overlapping hero */
 .paths{display:grid;gap:20px;margin-top:-84px;position:relative}
@@ -62,7 +65,7 @@ p{color:var(--ink2)}strong{color:var(--ink)}
 /* service sections: sticky summary + detail */
 .sec{padding:96px 0 32px}
 .sec+.sec{padding-top:80px}
-.tint{background:var(--tint)}
+.tint{background:var(--tint);--card:var(--paper)}
 .split{display:grid;gap:40px}
 @media(min-width:960px){.split{grid-template-columns:360px 1fr;gap:80px}.side{position:sticky;top:calc(var(--bar) + 28px);align-self:start}}
 .side .chip{margin-bottom:20px}.side .chip img{height:40px}
@@ -71,36 +74,42 @@ p{color:var(--ink2)}strong{color:var(--ink)}
 .quote{font-family:var(--fd);font-weight:500;font-size:19px;line-height:1.4;color:var(--ink)!important;border-left:3px solid var(--a);padding-left:16px}
 .free{display:flex;align-items:center;gap:10px;padding:10px 18px;border:1px solid var(--ok);border-radius:999px;font-weight:700;font-size:14.5px;color:var(--ink);margin:6px 0 20px}
 .free svg{width:18px;height:18px;color:var(--ok);flex:0 0 auto}
-.adv{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--rule)}
+.adv{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;margin-top:32px;padding:24px;background:var(--card,var(--tint));border:1px solid var(--rule);border-top:3px solid var(--a);border-radius:16px}
 .adv img{width:72px;height:96px;object-fit:cover;object-position:center 12%;border-radius:10px}
-.adv h3{font-size:19px}.adv small{font-size:13.5px;color:var(--ink2)}
+.adv h3{font-size:19px;color:var(--a)}.adv small{font-size:13.5px;color:var(--ink2)}
 .adv p{grid-column:1/-1;font-size:14.5px;margin:0}
 
 /* detail columns */
-.det h3{font-size:22px;color:var(--a);margin:0 0 10px;padding-top:6px}
+.det h3{font-size:22px;color:var(--a);margin:0 0 4px;padding-top:6px}
 .det>*+h3{margin-top:60px}
-.det>p{max-width:68ch;margin-bottom:10px}
-.rows{list-style:none;border-top:1px solid var(--rule);margin-top:18px}
-.rows li{padding:20px 0;border-bottom:1px solid var(--rule)}
-.rows h4{font-size:16.5px;margin-bottom:5px}.rows p{font-size:15px}
-@media(min-width:700px){.c2{columns:2;column-gap:44px}.c2 li{break-inside:avoid}.c2 li:first-child{padding-top:20px}}
+.det>p{max-width:68ch;margin-bottom:6px}
+
+/* card lists */
+.cards{list-style:none;display:grid;gap:16px;margin:20px 0 0;padding:0;grid-template-columns:1fr}
+@media(min-width:720px){.cards{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}}
+.cards li{background:var(--card,var(--tint));border:1px solid var(--rule);border-top:3px solid var(--a);border-radius:14px;padding:20px 22px}
+.cards h4{font-size:16.5px;margin-bottom:5px;color:var(--a)}
+.cards p{font-size:15px}
+
+/* numbered process cards */
 .steps{counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr}
-.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--fd);font-weight:600;font-size:22px;color:var(--a)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:46px 1fr;gap:0 14px;padding:22px 24px}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--fd);font-weight:600;font-size:24px;color:var(--a);line-height:1.25}
 .steps h4,.steps p{grid-column:2}
-.fees{display:grid;gap:0;border:1px solid var(--rule);border-radius:14px;overflow:hidden;margin-top:16px;background:var(--paper)}
-@media(min-width:700px){.fees{grid-template-columns:repeat(3,1fr)}.fees>div+div{border-left:1px solid var(--rule)}}
-.fees>div{padding:22px}.fees>div+div{border-top:1px solid var(--rule)}
-@media(min-width:700px){.fees>div+div{border-top:0}}
+
+/* fee cards */
+.fees{display:grid;gap:16px;margin-top:20px;grid-template-columns:1fr}
+@media(min-width:720px){.fees{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+.fees>div{background:var(--card,var(--tint));border:1px solid var(--rule);border-top:3px solid var(--a);border-radius:14px;padding:22px}
 .fees h4{font-size:15px;color:var(--a);margin-bottom:6px}.fees p{font-size:14.5px}
-.fees .hl{background:color-mix(in srgb,var(--a) 9%,var(--paper))}
+.fees .hl{background:color-mix(in srgb,var(--a) 10%,var(--card,var(--paper)))}
 
 /* why band */
 .why{background:var(--navy);color:#fff;margin-top:80px;padding:80px 0}
 .why h2{font-size:clamp(28px,3.6vw,42px);max-width:22ch;margin-bottom:14px}
 .why h2 em{font-style:normal;color:#8db4ea}
 .why>.w>p{color:#d7e0ef;max-width:64ch;margin-bottom:40px}
-.pts{display:grid;gap:24px}
+.pts{display:grid;gap:20px}
 @media(min-width:640px){.pts{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1000px){.pts{grid-template-columns:repeat(4,1fr)}}
 .pts>div{border:1px solid rgba(255,255,255,.16);border-top:3px solid var(--blue);border-radius:16px;background:rgba(255,255,255,.05);padding:24px}
@@ -158,7 +167,7 @@ footer{background:linear-gradient(180deg,#10203e,#0a1530);border-top:1px solid r
       <h1>Hoop Staff Protection &amp; Mortgage Services <span>Exclusive benefits for the Hoop team</span></h1>
       <p><strong>Hoop Recruitment has partnered with Advantage Financial Solutions</strong> to give every member of the Hoop team direct, exclusive access to independent mortgage and personal protection advice. Whether you are buying your first home, remortgaging, or making sure your income and family are properly covered, you benefit from <strong>free mortgage advice with a £0 broker progression fee</strong>, alongside <strong>expert protection advice with a 50% commission discount</strong> designed to lower your monthly costs.</p>
     </div>
-    <img class="hero-img" src="hoop-advantage.png" alt="Hoop Recruitment in partnership with Advantage Financial Solutions" width="1536" height="1024">
+    <img class="hero-img" src="hoop-advantage.png" alt="Hoop Recruitment in partnership with Advantage Financial Solutions">
   </div>
 </section>
 
@@ -198,24 +207,24 @@ footer{background:linear-gradient(180deg,#10203e,#0a1530);border-top:1px solid r
 
     <div class="det">
       <h3>Who this service is most useful for</h3>
-      <ul class="rows">
-        <li><h4>Life milestones &amp; new mortgages — buying a home or starting a family</h4><p>Ideal if you are taking on a mortgage, moving home, or welcoming a child and want to ensure your property and loved ones are properly protected if the unexpected happens.</p></li>
-        <li><h4>Existing policies — reviewing older cover</h4><p>Essential if you already hold life, critical illness, or income protection policies taken out years ago and want to check whether they still reflect your current salary, commission, and household commitments.</p></li>
-        <li><h4>Optimisation &amp; value — improving cover &amp; lowering costs</h4><p>Suited for anyone who wants to compare their current policies against the wider market — taking advantage of the exclusive Hoop staff commission discount to achieve stronger cover or a lower monthly premium.</p></li>
+      <ul class="cards">
+        <li><h4>Life milestones &amp; new mortgages</h4><p>Ideal if you are taking on a mortgage, moving home, or welcoming a child and want to ensure your property and loved ones are properly protected if the unexpected happens.</p></li>
+        <li><h4>Existing policies</h4><p>Essential if you already hold life, critical illness, or income protection policies taken out years ago and want to check whether they still reflect your current salary, commission, and household commitments.</p></li>
+        <li><h4>Optimisation &amp; value</h4><p>Compare your current policies against the wider market — using the exclusive Hoop staff commission discount to achieve stronger cover or a lower monthly premium.</p></li>
       </ul>
 
       <h3>Income protection: a key focus</h3>
       <p>For most working households, your ability to earn an income is your biggest financial asset. While workplace sick pay helps in the short term, it rarely covers extended periods away from work — and typically excludes variable earnings like commission or bonuses. Here is why Income Protection is such a valuable safety net for Hoop staff:</p>
-      <ul class="rows c2">
+      <ul class="cards">
         <li><h4>Replaces your lost earnings</h4><p>If an accident or illness stops you from working, the policy pays out a regular, tax-free monthly income to keep your household finances on track.</p></li>
         <li><h4>Covers all your financial commitments</h4><p>It ensures your mortgage or rent, utility bills, food, and everyday living costs are taken care of without forcing you to drain your savings.</p></li>
-        <li><h4>Tailored around your workplace benefits</h4><p>Policies can be structured with a deferred (waiting) period aligned to your employer sick pay, meaning you are not paying for overlapping cover and only pay for what you actually need.</p></li>
-        <li><h4>Protects your lifestyle and commission-backed income</h4><p>When your regular outgoings rely on your full take-home pay — including recruitment commission — a tailored policy protects your standard of living while you focus entirely on recovery.</p></li>
+        <li><h4>Tailored around your workplace benefits</h4><p>Policies can be structured with a deferred (waiting) period aligned to your employer sick pay, so you are not paying for overlapping cover — only for what you actually need.</p></li>
+        <li><h4>Protects your commission-backed income</h4><p>When your outgoings rely on your full take-home pay — including recruitment commission — a tailored policy protects your standard of living while you focus entirely on recovery.</p></li>
       </ul>
 
       <h3>How the advisory process works</h3>
-      <ol class="rows steps">
-        <li><h4>Initial 20-minute call</h4><p>A brief, informal chat to understand your current situation and any workplace benefits you already hold. Laurence will give a clear overview of the options available across Income Protection, Life Insurance, and Critical Illness Cover. Having details of any existing policies to hand is useful (though not essential).</p></li>
+      <ol class="cards steps">
+        <li><h4>Initial 20-minute call</h4><p>A brief, informal chat to understand your current situation and any workplace benefits you already hold. Laurence will give a clear overview of the options across Income Protection, Life Insurance, and Critical Illness Cover. Having details of any existing policies to hand is useful (though not essential).</p></li>
         <li><h4>Tailored market research</h4><p>Laurence conducts independent research across the market to identify which insurers offer the strongest definitions and best value based on your health, earnings, and lifestyle — applying your exclusive Hoop staff commission discount to reduce the monthly cost.</p></li>
         <li><h4>Options &amp; recommendations summary</h4><p>You receive a clear breakdown of the research and options available, explaining the variables that affect cost so you can tailor your cover to fit your exact budget and priorities.</p></li>
         <li><h4>Application &amp; underwriting support</h4><p>Laurence manages the entire application from start to finish — handling the paperwork, helping place life policies into trust where appropriate, and liaising directly with underwriters so your cover is set up accurately and smoothly.</p></li>
@@ -239,13 +248,13 @@ footer{background:linear-gradient(180deg,#10203e,#0a1530);border-top:1px solid r
       <div class="fees">
         <div><h4>Initial advice</h4><p><strong>Free.</strong> All initial consultations, borrowing assessments, and Agreement in Principle (AIP) setups are completely free.</p></div>
         <div class="hl"><h4>Hoop staff £0 broker fee</h4><p>If you decide to proceed with a full mortgage application, our standard <strong>£500 broker fee is removed completely</strong>, meaning you pay <strong>£0</strong> to progress your mortgage.</p></div>
-        <div><h4>Lifetime service</h4><p><strong>Free for life.</strong> Once you are with us, all future mortgage services — including remortgaging, rate switches, moving home, or arranging additional borrowing — remain completely free of charge for life.</p></div>
+        <div><h4>Lifetime service</h4><p><strong>Free for life.</strong> All future mortgage services — remortgaging, rate switches, moving home, or additional borrowing — remain completely free of charge for life.</p></div>
       </div>
 
       <h3>Our services at a glance</h3>
-      <ul class="rows c2">
-        <li><h4>Looking to buy my first home</h4><p>We work out what you can borrow, secure your Agreement in Principle, and guide you all the way from offer to keys in hand.</p></li>
-        <li><h4>Looking to move home</h4><p>Whether you are upsizing, downsizing, or relocating, we port your existing deal or find a better one, and handle the whole chain on your behalf.</p></li>
+      <ul class="cards">
+        <li><h4>First home</h4><p>We work out what you can borrow, secure your Agreement in Principle, and guide you all the way from offer to keys in hand.</p></li>
+        <li><h4>Moving home</h4><p>Whether you are upsizing, downsizing, or relocating, we port your existing deal or find a better one, and handle the whole chain on your behalf.</p></li>
         <li><h4>Remortgage</h4><p>When your current deal ends, we search the market for a better rate — potentially saving you hundreds of pounds a year on your repayments.</p></li>
         <li><h4>Buy to let</h4><p>Thinking about renting out a property? We find lenders who understand rental income calculations and structure your investment borrowing correctly.</p></li>
         <li><h4>Commercial / bridging finance</h4><p>For business premises or short-term funding gaps, we arrange commercial and bridging finance tailored to your timescale and circumstances.</p></li>
@@ -253,23 +262,23 @@ footer{background:linear-gradient(180deg,#10203e,#0a1530);border-top:1px solid r
       </ul>
 
       <h3>Who this service is most useful for</h3>
-      <ul class="rows">
-        <li><h4>First steps — first-time buyers &amp; initial enquiries</h4><p>Ideal if you are taking your first steps towards buying a home and want to understand how much you can borrow and what your monthly repayments could look like.</p></li>
-        <li><h4>Existing owners — moving home or remortgaging</h4><p>Suited for existing homeowners looking to move or secure a competitive rate when a current deal finishes, without spending hours comparing lenders yourself.</p></li>
-        <li><h4>Second opinions — checking you are on the best deal</h4><p>Helpful if you already have a quote from your bank or another lender and want an independent check across the wider market before committing.</p></li>
+      <ul class="cards">
+        <li><h4>First-time buyers</h4><p>Ideal if you are taking your first steps towards buying a home and want to understand how much you can borrow and what your monthly repayments could look like.</p></li>
+        <li><h4>Moving or remortgaging</h4><p>Suited for existing homeowners looking to move or secure a competitive rate when a current deal finishes, without spending hours comparing lenders yourself.</p></li>
+        <li><h4>Second opinions</h4><p>Helpful if you already have a quote from your bank or another lender and want an independent check across the wider market before committing.</p></li>
       </ul>
 
       <h3>Why independent mortgage advice matters</h3>
       <p>Having an independent broker in your corner saves time, removes guesswork, and ensures you are not limited to a single bank's products:</p>
-      <ul class="rows c2">
-        <li><h4>Access to over 100 lenders</h4><p>Rather than checking one high-street bank at a time, your adviser searches across a broad panel of over 100 lenders — including broker-only deals — to find competitive rates suited to your situation.</p></li>
-        <li><h4>Tailored to your individual circumstances</h4><p>Whether you have a straightforward salaried setup, a smaller deposit, or more specific requirements, we match you with lenders whose criteria fit your profile.</p></li>
-        <li><h4>Less paperwork stress &amp; smoother applications</h4><p>We handle the application, packaging, and lender communication on your behalf, helping avoid unnecessary delays from start to finish.</p></li>
-        <li><h4>Ongoing support every time your rate ends</h4><p>Because you receive free mortgage support for life, we proactively review your deal before your fixed period expires so you never slip onto an expensive Standard Variable Rate.</p></li>
+      <ul class="cards">
+        <li><h4>Access to over 100 lenders</h4><p>Rather than checking one high-street bank at a time, your adviser searches a broad panel — including broker-only deals — to find competitive rates suited to your situation.</p></li>
+        <li><h4>Tailored to your circumstances</h4><p>Whether you have a straightforward salaried setup, a smaller deposit, or more specific requirements, we match you with lenders whose criteria fit your profile.</p></li>
+        <li><h4>Less paperwork stress</h4><p>We handle the application, packaging, and lender communication on your behalf, helping avoid unnecessary delays from start to finish.</p></li>
+        <li><h4>Support every time your rate ends</h4><p>Because you receive free mortgage support for life, we proactively review your deal before your fixed period expires so you never slip onto an expensive Standard Variable Rate.</p></li>
       </ul>
 
       <h3>How the mortgage process works</h3>
-      <ol class="rows steps">
+      <ol class="cards steps">
         <li><h4>Initial free consultation</h4><p>A quick, informal discussion with an experienced mortgage adviser to review your plans, budget, and homebuying or remortgaging goals.</p></li>
         <li><h4>Borrowing assessment &amp; market research</h4><p>The team reviews your circumstances across the market to determine how much you can borrow and identify lenders offering the best rates for your scenario.</p></li>
         <li><h4>Agreement in principle (AIP)</h4><p>Once the right lender and strategy are identified, your adviser secures an Agreement in Principle, allowing you to view and make offers on properties with confidence.</p></li>
